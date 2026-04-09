@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Screen</title>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <link rel="icon" href="images.jpg">
+</head>
+</head>
+<body>
+    <img src="qr.png" alt="Scan"> 
+  <script>
+  // อ่าน room id จาก URL
+  const params = new URLSearchParams(window.location.search);
+  const room = params.get("room") || "default-room";
+
+  const peer = new Peer(room);
+
+  // ขอแชร์หน้าจอทันที
+  async function startShare() {
+    const stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+    peer.on('call', call => {
+      call.answer(stream);
+    });
+  }
+
+  // auto start
+  startShare();
+</script>
+</body>
+</html>
+</body>
+</html>
